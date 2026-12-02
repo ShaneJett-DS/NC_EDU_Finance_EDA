@@ -1,0 +1,116 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample of states.csv (header + North Carolina rows + a few other states) written to a temp file for the script to import */
+5          filename sample "states.csv";
+NOTE: Fileref SAMPLE assigned to states.csv.
+6          data _null_;
+7          file sample;
+8          input;
+9          put _infile_;
+10         datalines4;
+40         ;;;;
+41         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref sample (/tmp/work/r_6471c6bd75a94ec3b6af0c6a6d2651b3/states.csv)
+NOTE: Processing inline DATALINES (29 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         /* U.S. Educational Financial Analysis*/
+43
+44         LIBNAME DS '.';
+NOTE: Library DS assigned path=..
+45
+46         * Store the file name;
+47         FILENAME states 'states.csv';
+NOTE: Fileref STATES assigned to states.csv.
+48
+49         * Import the data file(.csv) to DS library;
+50         PROC IMPORT DATAFILE=states
+51         	DBMS=CSV
+52         	OUT=DS.states;
+53         	GETNAMES=YES;
+54         RUN;
+NOTE: PROC IMPORT datafile=states out=DS.STATES
+
+28 rows created in DS.STATES from states.
+NOTE: DS.STATES data set was successfully created.
+55
+56         * Query & Filter N.C. Education Financial data;
+57         PROC SQL;
+58         	CREATE TABLE nc_data as
+59         	SELECT *
+60         	FROM DS.states
+61         	WHERE state = 'North Carolina';
+62         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.NC_DATA created, with 25 rows and 12 columns.
+NOTE: PROC SQL statement used.
+63
+64         * Configure Plot Settings;
+65         ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+66
+67         * Plot NC's Revenue Data;
+68         proc sgplot data=nc_data;
+69         	title 'NC Education Revenue (1992-2016)';
+70         	series x=YEAR y=LOCAL_REVENUE;
+71         	series x=YEAR y=STATE_REVENUE;
+72         	series x=YEAR y=FEDERAL_REVENUE;
+73         	yaxis grid label='Revenue';
+74         run;
+NOTE: PROC SGPLOT data=WORK.NC_DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+75         title;
+76
+77         * Total Revenue Distribution Statistics;
+78         PROC UNIVARIATE data=nc_data plot;
+79         var TOTAL_REVENUE;
+80         RUN;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_plots_total_revenue.svg
+81
+82
+83         * Plot NC's Expenditure Data;
+84         * OTHER_EXPENDITURE was removed due to missing values;
+85         proc sgplot data=nc_data;
+86         	title 'NC Education Expenditure (1992-2016)';
+87         	series x=YEAR y=INSTRUCTION_EXPENDITURE;
+88         	series x=YEAR y=SUPPORT_SERVICES_EXPENDITURE;
+89         	series x=YEAR y=CAPITAL_OUTLAY_EXPENDITURE;
+90         	yaxis grid label='Expenditure';
+91         run;
+NOTE: PROC SGPLOT data=WORK.NC_DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+92         title;
+93
+94         * Total Expenditure Distribution Statistics;
+95         PROC UNIVARIATE data=nc_data plot;
+96         var TOTAL_EXPENDITURE;
+97         RUN;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_plots_total_expenditure.svg
+98
+99
+100        * Metadata & Variable Data Types: NC;
+101        PROC CONTENTS data=nc_data;
+102        RUN;
+NOTE: PROC CONTENTS data=WORK.NC_DATA
+
+103
+104        * Summary Statistics: NC;
+105        PROC MEANS data=nc_data;
+106
+107
+108
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

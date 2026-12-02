@@ -1,0 +1,2 @@
+{"bundle":"t001_states_eda","source_file":"states_eda.sas","source_blob_sha":"d8868ebc62a8c64e110acbff3508f1cc12de1cf0","source_commit":"0f71da5e8a14de1e23de97e5ab85355df55c1916",
+"notes":"NC education finance EDA; states.csv sample (North Carolina rows + 3 others) written by autoexec to a temp file; only the LIBNAME/FILENAME paths changed."}
