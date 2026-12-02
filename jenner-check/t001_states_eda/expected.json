@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-02T05:18:59.650611Z",
+  "_captured_run_id": "r_6471c6bd75a94ec3b6af0c6a6d2651b3",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "28 rows created in DS.STATES from states.",
+    "Table WORK.NC_DATA created, with 25 rows and 12 columns.",
+    "PROC SGPLOT output written to: ./ods_output/sgplot.svg"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

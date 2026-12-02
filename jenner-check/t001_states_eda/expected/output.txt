@@ -1,0 +1,181 @@
+                                                   The Jenner System             05:18 Wednesday, December 2, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  TOTAL_REVENUE
+
+                                                        Moments
+
+                            N                          25    Sum Weights                 25
+                            Mean               10491797.2    Sum Observations     262294930
+                            Std Deviation      3358374.44    Variance            1.12787E13
+                            Skewness           -0.0728174    Kurtosis            -1.1287652
+                            Uncorrected SS     3.02263E15    Corrected SS        2.70688E14
+                            Coeff Variation     32.009525    Std Error Mean      671674.889
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     10491797     Std Deviation            3358374
+                                 Median   10569600     Variance               1.1279E13
+                                 Mode           .      Range                   11385169
+                                                       Interquartile Range      5629955
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  15.62035    Pr > |t|    <.0001
+                                    Sign           M      12.5    Pr >= |M|   <.0001
+                                    Signed Rank    S     162.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max    16621268
+                                                99%         16621268
+                                                95%         15410564
+                                                90%         14409515
+                                                75% Q3      13146934
+                                                50% Median  10569600
+                                                25% Q1       7516979
+                                                10%          5648390
+                                                5%           5583166
+                                                1%           5236099
+                                                0% Min       5236099
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                          5236099         1  13462754        23
+                                          5583166         2  13610326        17
+                                          5648390         3  14409515        20
+                                          6076939         4  15410564        18
+                                          6516400         5  16621268        19
+
+                                                   The Jenner System             05:18 Wednesday, December 2, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                              Variable:  TOTAL_EXPENDITURE
+
+                                                        Moments
+
+                            N                          25    Sum Weights                 25
+                            Mean               10512102.7    Sum Observations     262802568
+                            Std Deviation      3218968.63    Variance            1.03618E13
+                            Skewness           -0.2642937    Kurtosis            -1.3998156
+                            Uncorrected SS     3.01129E15    Corrected SS        2.48682E14
+                            Coeff Variation    30.6215484    Std Error Mean      643793.725
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     10512103     Std Deviation            3218969
+                                 Median   10263463     Variance               1.0362E13
+                                 Mode           .      Range                    9449383
+                                                       Interquartile Range      5962460
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  16.32837    Pr > |t|    <.0001
+                                    Sign           M      12.5    Pr >= |M|   <.0001
+                                    Signed Rank    S     162.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max    14868070
+                                                99%         14868070
+                                                95%         14207389
+                                                90%         14162497
+                                                75% Q3      13650536
+                                                50% Median  10263463
+                                                25% Q1       7688076
+                                                10%          5740906
+                                                5%           5475174
+                                                1%           5418687
+                                                0% Min       5418687
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                          5418687         1  13767024        20
+                                          5475174         2  14060699        24
+                                          5740906         3  14162497        19
+                                          6217951         4  14207389        25
+                                          6517111         5  14868070        18
+
+                                                   The Jenner System             05:18 Wednesday, December 2, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.NC_DATA           Observations          25
+                          Member Type          DATA                   Variables             12
+                          Engine               PARQUET                Indexes               0
+                          Created              12/02/2026 05:18:52    Deleted Observations  0
+                          Last Modified        12/02/2026 05:18:52    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_6471c6bd75a94ec3b6af0c6a6d2651b3/work/7ff7416b-e0e1-4a22-aaef-8361ec75bf27/nc_data.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       10643327
+Access Permission  rw-r--r--
+File Size (bytes)  8758
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                         #    Variable                        Type    Len    Format    Informat
+
+                        12    CAPITAL_OUTLAY_EXPENDITURE      Num       8              BEST32.
+                         3    ENROLL                          Num       8              BEST32.
+                         5    FEDERAL_REVENUE                 Num       8              BEST32.
+                         9    INSTRUCTION_EXPENDITURE         Num       8              BEST32.
+                         7    LOCAL_REVENUE                   Num       8              BEST32.
+                        11    OTHER_EXPENDITURE               Num       8              BEST32.
+                         1    STATE                           Char     14    $14.      $14.
+                         6    STATE_REVENUE                   Num       8              BEST32.
+                        10    SUPPORT_SERVICES_EXPENDITURE    Num       8              BEST32.
+                         8    TOTAL_EXPENDITURE               Num       8              BEST32.
+                         4    TOTAL_REVENUE                   Num       8              BEST32.
+                         2    YEAR                            Num       8              BEST32.
+
+                                                   The Jenner System             05:18 Wednesday, December 2, 2026     4
+
+                                                  The MEANS Procedure
+
+    Variable                         N                Mean            Std Dev            Minimum             Maximum
+    ----------------------------------------------------------------------------------------------------------------
+    YEAR                            25        2004.0000000          7.3598007       1992.0000000        2016.0000000
+    ENROLL                          24     1330547.7500000     118455.9989258    1112636.0000000     1468228.0000000
+    TOTAL_REVENUE                   25    10491797.2000000    3358374.4438942    5236099.0000000    16621268.0000000
+    FEDERAL_REVENUE                 25     1034023.0400000     532786.0035730     389145.0000000     2046954.0000000
+    STATE_REVENUE                   25     6179095.1600000    1693143.2925946    3283378.0000000     8287126.0000000
+    LOCAL_REVENUE                   25     3278679.0000000    1352616.6710978    1563576.0000000     7242123.0000000
+    TOTAL_EXPENDITURE               25    10512102.7200000    3218968.6273816    5418687.0000000    14868070.0000000
+    INSTRUCTION_EXPENDITURE         25     5736459.5200000    1815285.0378181    2847638.0000000     8060544.0000000
+    SUPPORT_SERVICES_EXPENDITURE    25     2893625.9600000     939411.1371696    1422278.0000000     4102549.0000000
+    OTHER_EXPENDITURE               24      578378.7500000     140525.5126365     345822.0000000      754102.0000000
+    CAPITAL_OUTLAY_EXPENDITURE      25      963093.2000000     339350.9577652     480317.0000000     1728313.0000000
+    ----------------------------------------------------------------------------------------------------------------
+
